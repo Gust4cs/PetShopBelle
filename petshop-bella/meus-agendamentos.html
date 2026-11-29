@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Agendamentos | PetShop Bella</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">🐾 PetShop Bella</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="agendar.html">Agendar</a></li>
+                <li><a href="meus-agendamentos.html" class="active">Meus Agendamentos</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="pagina-agendar container">
+        <div class="titulo-pagina">
+            <h1>Meus Agendamentos 📋</h1>
+            <p>Veja e gerencie os banhos e tosas agendados</p>
+        </div>
+        <div class="lista-agendamentos" id="listaAgendamentos"></div>
+    </main>
+    <footer class="footer">
+        <div class="container"><p>© 2025 PetShop Bella — Projeto Integrador</p></div>
+    </footer>
+    <script src="js/script.js"></script>
+    <script src="js/agendamento.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('listaAgendamentos');
+            const lista = obterAgendamentos();
+            if (lista.length === 0) {
+                container.innerHTML = '<div class="vazio"><span class="emoji">🐾</span><h3>Nenhum agendamento ainda</h3><p>Agende o primeiro banho do seu pet!</p><br><a href="agendar.html" class="btn btn-primary">Agendar agora</a></div>';
+                return;
+            }
+            lista.sort((a, b) => a.data.localeCompare(b.data));
+            lista.forEach(ag => {
+                const servicoNome = SERVICOS[ag.servico] ? SERVICOS[ag.servico].nome : ag.servico;
+                const card = document.createElement('div');
+                card.className = 'agendamento-card';
+                card.innerHTML = '<div class="agendamento-info">' +
+                    '<h3>🐕 ' + ag.nomePet + ' — ' + servicoNome + '</h3>' +
+                    '<p><strong>Data:</strong> ' + formatarData(ag.data) + ' às ' + ag.horario + '</p>' +
+                    '<p><strong>Tutor:</strong> ' + ag.nomeTutor + ' | <strong>Tel:</strong> ' + ag.telefone + '</p>' +
+                    (ag.observacoes ? '<p><strong>Obs:</strong> ' + ag.observacoes + '</p>' : '') +
+                    '</div>' +
+                    '<button class="btn btn-danger" data-id="' + ag.id + '">Cancelar</button>';
+                container.appendChild(card);
+            });
+            container.querySelectorAll('.btn-danger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (confirm('Tem certeza que deseja cancelar?')) {
+                        removerAgendamento(btn.dataset.id);
+                        mostrarToast('Agendamento cancelado');
+                        setTimeout(() => location.reload(), 800);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

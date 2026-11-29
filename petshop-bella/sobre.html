@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre | PetShop Bella</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">🐾 PetShop Bella</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="agendar.html">Agendar</a></li>
+                <li><a href="meus-agendamentos.html">Meus Agendamentos</a></li>
+                <li><a href="sobre.html" class="active">Sobre</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="pagina-sobre container">
+        <div class="titulo-pagina">
+            <h1>Sobre o Projeto 🐾</h1>
+            <p>Conheça o sistema de agendamento do PetShop Bella</p>
+        </div>
+        <div class="conteudo-sobre">
+            <h2>🎯 Objetivo</h2>
+            <p>Sistema web de agendamento de banho e tosa para pets, desenvolvido como projeto integrador. Permite que tutores agendem horários de forma autônoma, sem contato telefônico.</p>
+            <h2>🛠️ Tecnologias Utilizadas</h2>
+            <ul>
+                <li><strong>HTML5</strong> — estrutura semântica</li>
+                <li><strong>CSS3</strong> — estilo, layout responsivo e animações</li>
+                <li><strong>JavaScript</strong> — validação, DOM e persistência</li>
+                <li><strong>localStorage</strong> — armazenamento no navegador</li>
+                <li><strong>GitHub Pages</strong> — hospedagem gratuita</li>
+            </ul>
+            <h2>✨ Funcionalidades</h2>
+            <ul>
+                <li>Cadastro de agendamento com dados do tutor e do pet</li>
+                <li>Validação completa do formulário</li>
+                <li>Máscara automática de telefone</li>
+                <li>Bloqueio de datas passadas</li>
+                <li>Bloqueio de horários já ocupados</li>
+                <li>Listagem e cancelamento de agendamentos</li>
+                <li>Layout responsivo com menu hambúrguer</li>
+                <li>Notificações visuais (toast)</li>
+            </ul>
+            <h2>👨‍💻 Desenvolvedor</h2>
+            <p>Projeto desenvolvido por <strong>SEU NOME COMPLETO</strong> como requisito do projeto integrador.</p>
+            <h2>📌 Observações Técnicas</h2>
+            <p>Por ser um projeto frontend, os agendamentos ficam salvos no navegador do usuário via <code>localStorage</code>. Cada visitante vê apenas os agendamentos do seu próprio dispositivo. Para produção real, seria necessário um backend com banco de dados.</p>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container"><p>© 2025 PetShop Bella — Projeto Integrador</p></div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

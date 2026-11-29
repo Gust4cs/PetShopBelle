@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar | PetShop Bella</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">🐾 PetShop Bella</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="agendar.html" class="active">Agendar</a></li>
+                <li><a href="meus-agendamentos.html">Meus Agendamentos</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="pagina-agendar container">
+        <div class="titulo-pagina">
+            <h1>Agende o banho do seu pet 🐶</h1>
+            <p>Preencha os dados abaixo e garanta o horário</p>
+        </div>
+        <form class="formulario" id="formAgendamento" novalidate>
+            <h3 style="margin-bottom: 16px; color: #6c5ce7;">👤 Dados do Tutor</h3>
+            <div class="linha-dupla">
+                <div class="campo">
+                    <label for="nomeTutor">Nome completo *</label>
+                    <input type="text" id="nomeTutor" placeholder="Ex: Maria Silva">
+                    <span class="mensagem-erro" id="erro-nomeTutor"></span>
+                </div>
+                <div class="campo">
+                    <label for="telefone">Telefone *</label>
+                    <input type="tel" id="telefone" placeholder="(11) 99999-9999">
+                    <span class="mensagem-erro" id="erro-telefone"></span>
+                </div>
+            </div>
+            <h3 style="margin: 24px 0 16px; color: #6c5ce7;">🐕 Dados do Pet</h3>
+            <div class="linha-dupla">
+                <div class="campo">
+                    <label for="nomePet">Nome do pet *</label>
+                    <input type="text" id="nomePet" placeholder="Ex: Rex">
+                    <span class="mensagem-erro" id="erro-nomePet"></span>
+                </div>
+                <div class="campo">
+                    <label for="raca">Raça</label>
+                    <input type="text" id="raca" placeholder="Ex: Poodle">
+                </div>
+            </div>
+            <div class="campo">
+                <label for="porte">Porte</label>
+                <select id="porte">
+                    <option value="">Selecione</option>
+                    <option value="pequeno">Pequeno (até 10kg)</option>
+                    <option value="medio">Médio (10 a 25kg)</option>
+                    <option value="grande">Grande (acima de 25kg)</option>
+                </select>
+            </div>
+            <h3 style="margin: 24px 0 16px; color: #6c5ce7;">📅 Agendamento</h3>
+            <div class="campo">
+                <label for="servico">Serviço *</label>
+                <select id="servico">
+                    <option value="">Selecione o serviço</option>
+                    <option value="banho">Banho — R$ 40,00</option>
+                    <option value="tosa">Tosa — R$ 60,00</option>
+                    <option value="combo">Banho + Tosa — R$ 90,00</option>
+                </select>
+                <span class="mensagem-erro" id="erro-servico"></span>
+            </div>
+            <div class="linha-dupla">
+                <div class="campo">
+                    <label for="data">Data *</label>
+                    <input type="date" id="data">
+                    <span class="mensagem-erro" id="erro-data"></span>
+                </div>
+                <div class="campo">
+                    <label for="horario">Horário *</label>
+                    <select id="horario"><option value="">Selecione a data primeiro</option></select>
+                    <span class="mensagem-erro" id="erro-horario"></span>
+                </div>
+            </div>
+            <div class="campo">
+                <label for="observacoes">Observações (opcional)</label>
+                <textarea id="observacoes" rows="3" placeholder="Ex: pet com alergia..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-bloco">Confirmar Agendamento ✅</button>
+        </form>
+    </main>
+    <footer class="footer">
+        <div class="container"><p>© 2025 PetShop Bella — Projeto Integrador</p></div>
+    </footer>
+    <script src="js/script.js"></script>
+    <script src="js/agendamento.js"></script>
+    <script src="js/validacao.js"></script>
+</body>
+</html>
